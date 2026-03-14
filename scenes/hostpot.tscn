@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d2quqitpu0256"]
+
+[ext_resource type="Script" uid="uid://mhudsc56g67j" path="res://scenes/hostpot.gd" id="1_xjpwt"]
+
+[node name="Hostpot" type="Area2D" unique_id=1308576369]
+script = ExtResource("1_xjpwt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1223363611]
