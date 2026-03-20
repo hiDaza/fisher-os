@@ -1,64 +1,97 @@
 [gd_scene format=3 uid="uid://h4xxl4rsaxjp"]
 
-[ext_resource type="Script" uid="uid://n70c6xby8h6r" path="res://scenes/quarto.gd" id="1_ycnsl"]
+[ext_resource type="Script" uid="uid://n70c6xby8h6r" path="res://scripts/quarto.gd" id="1_ycnsl"]
 [ext_resource type="Texture2D" uid="uid://d3j0fxk2q7x7j" path="res://assets/objetos/cenario game.jpg" id="2_gdveg"]
 [ext_resource type="PackedScene" uid="uid://d2quqitpu0256" path="res://scenes/hostpot.tscn" id="3_gdveg"]
-[ext_resource type="Script" uid="uid://dyahcm3ujfalc" path="res://scenes/visualizador_objeto.gd" id="3_qgnxc"]
-[ext_resource type="Texture2D" uid="uid://dhjlosp5ticyb" path="res://assets/objetos/krup.png" id="4_tlyel"]
+[ext_resource type="Script" uid="uid://dyahcm3ujfalc" path="res://scripts/visualizador_objeto.gd" id="3_qgnxc"]
+[ext_resource type="Texture2D" uid="uid://y4qb31shaoox" path="res://assets/objetos/essencialmentedia1/krupfinal.jpeg" id="4_r1h57"]
+[ext_resource type="Texture2D" uid="uid://df64p421wy4bn" path="res://assets/objetos/essencialmentedia1/booksfinal.jpg" id="5_qapmu"]
+[ext_resource type="FontFile" uid="uid://bj0wewvb5chvi" path="res://TextLabel/ARCADECLASSIC.TTF" id="6_r1h57"]
+[ext_resource type="Texture2D" uid="uid://sn7b5mhtegk4" path="res://assets/objetos/essencialmentedia1/sotaofinal.jpg" id="6_w6h1s"]
+[ext_resource type="FontFile" uid="uid://cv42j5c0u05a2" path="res://TextLabel/pixelpro-2p.ttf" id="8_t2bc0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tlyel"]
-size = Vector2(63.03125, 72.46875)
+size = Vector2(180, 170)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1h57"]
-size = Vector2(143, 203)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2bc0"]
+size = Vector2(351, 337)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6h1s"]
+size = Vector2(437, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qax0"]
+size = Vector2(234, 388)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7b7su"]
+size = Vector2(282.25, 182.5)
+
+[sub_resource type="GDScript" id="GDScript_tlyel"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r1h57"]
+line_spacing = 5.0
+font = ExtResource("8_t2bc0")
+font_size = 25
+font_color = Color(1, 0, 0, 1)
 
 [node name="Quarto" type="Node2D" unique_id=1269605721]
-position = Vector2(66, 63)
+position = Vector2(-80, 38)
 script = ExtResource("1_ycnsl")
 
 [node name="Backgound" type="Sprite2D" parent="." unique_id=1795271853]
-position = Vector2(893, 478)
+position = Vector2(1043, 498)
 scale = Vector2(1.5189874, 1.2779098)
 texture = ExtResource("2_gdveg")
 
 [node name="Moldura" parent="." unique_id=1308576369 instance=ExtResource("3_gdveg")]
-position = Vector2(-69, -63)
-imagem_inspecao = ExtResource("4_tlyel")
+position = Vector2(1367, 700)
+scale = Vector2(0.5, 0.5)
+imagem_inspecao = ExtResource("4_r1h57")
+descricao = "Eramos tao felizes juntos mas estraguei tudo sendo covarde."
 
 [node name="CollisionShapeD2" type="CollisionShape2D" parent="Moldura" unique_id=1367411365]
-position = Vector2(1279, 739)
+position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_tlyel")
 
-[node name="Sprite2D" type="Sprite2D" parent="Moldura" unique_id=390100214]
-
 [node name="Livro" parent="." unique_id=1224124387 instance=ExtResource("3_gdveg")]
+position = Vector2(89, -169)
+imagem_inspecao = ExtResource("5_qapmu")
+descricao = "Uma pilha de exatidao"
 
 [node name="CollisionShapeD2" type="CollisionShape2D" parent="Livro" unique_id=1955434442]
-position = Vector2(-6235, -2300)
-shape = SubResource("RectangleShape2D_r1h57")
-
-[node name="Sprite2D" type="Sprite2D" parent="Livro" unique_id=936960657]
+position = Vector2(307.5, 992.5)
+shape = SubResource("RectangleShape2D_t2bc0")
 
 [node name="Teto" parent="." unique_id=1282864668 instance=ExtResource("3_gdveg")]
-position = Vector2(417, 341)
+position = Vector2(266, -155)
+imagem_inspecao = ExtResource("6_w6h1s")
+descricao = "Isso deve ficar muito bem escondido aqui."
 
 [node name="CollisionShapeD2" type="CollisionShape2D" parent="Teto" unique_id=428197383]
+position = Vector2(794.5, 180)
+shape = SubResource("RectangleShape2D_w6h1s")
 
-[node name="Sprite2D" type="Sprite2D" parent="Teto" unique_id=1541461357]
+[node name="Porta" parent="." unique_id=1616846539 instance=ExtResource("3_gdveg")]
+descricao = "Ainda nao esta na hora de abrir essa porta"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Porta" unique_id=1289221184]
+position = Vector2(702, 456)
+shape = SubResource("RectangleShape2D_6qax0")
 
 [node name="Computador" parent="." unique_id=1798212821 instance=ExtResource("3_gdveg")]
 position = Vector2(-2950, -127)
+abrir_computador = true
 
 [node name="CollisionShapeD2" type="CollisionShape2D" parent="Computador" unique_id=1472681132]
-
-[node name="Sprite2D" type="Sprite2D" parent="Computador" unique_id=339419636]
+position = Vector2(4771.875, 711.75)
+shape = SubResource("RectangleShape2D_7b7su")
 
 [node name="VisualizadorObjeto" type="Control" parent="." unique_id=127469018]
-visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 177.0
+offset_top = 149.0
+offset_right = 447.0
+offset_bottom = 365.0
 script = ExtResource("3_qgnxc")
 
 [node name="ColorRect" type="ColorRect" parent="VisualizadorObjeto" unique_id=823039672]
@@ -66,21 +99,46 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -177.0
+offset_right = 1561.0
+offset_bottom = 690.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.58431375)
+color = Color(0, 0, 0, 0.6509804)
 
 [node name="TextureRect" type="TextureRect" parent="VisualizadorObjeto" unique_id=621869268]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = 755.0
+offset_top = 179.0
+offset_right = 933.0
+offset_bottom = 341.0
 grow_horizontal = 2
 grow_vertical = 2
-stretch_mode = 2
+stretch_mode = 3
+script = SubResource("GDScript_tlyel")
+
+[node name="Label" type="Label" parent="VisualizadorObjeto" unique_id=925361640]
+layout_mode = 0
+offset_left = 612.0
+offset_top = 637.0
+offset_right = 1101.0
+offset_bottom = 660.0
+theme_override_fonts/font = ExtResource("6_r1h57")
+label_settings = SubResource("LabelSettings_r1h57")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1866788937]
+offset_left = 87.0
+offset_top = -32.0
+offset_right = 2005.0
+offset_bottom = 1055.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
